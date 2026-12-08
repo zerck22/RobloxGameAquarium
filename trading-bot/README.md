@@ -16,6 +16,20 @@ Años con ganancia: 5 de 9 (pierde en 2018, 2022, 2025 y 2026). Caída máxima d
 
 Pierde dinero en los datos que no había visto, así que no hay evidencia de ventaja. No debe pasar a dinero real.
 
+## Registro de intentos (5 probados, 0 aprobados)
+
+Comisión del 0,4 % por operación. «Reservado» = 2024-04 a 2026-11, periodo en que el mercado cayó alrededor de un 34 %.
+
+| # | Estrategia | Velas | Diseño (2018–2024-03) | Reservado | Veredicto |
+|---|---|---|---|---|---|
+| 1 | TrendBreakout (ruptura 20 días) | 4 h | +1.682 % | −13,7 % | Rechazada: pierde en reservado |
+| 2 | Mismas reglas, velas más cortas | 1 h | no medido aparte | −27,1 % | Rechazada |
+| 3 | Mismas reglas, velas más cortas | 15 min | no medido aparte | −90,2 % | Rechazada: las comisiones la arruinan |
+| 4 | DipInUptrend (compra de caídas) | 4 h | −50,1 % | no probado | Rechazada ya en diseño |
+| 5 | DailyTrend (media de 100 días) | 1 día | +1.310 % | −5,6 % (−20,4 % a coste doble) | Rechazada: pierde en reservado |
+
+Las candidatas 4 y 5 están en `user_data/strategies/RejectedCandidates.py`. El periodo reservado ya se ha consultado con varias estrategias, así que cada prueba nueva sobre él vale menos como evidencia.
+
 ## Uso
 
 ```bash
@@ -28,7 +42,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install freqtrade
 freqtrade trade -c user_data/config.json --userdir user_data -s TrendBreakout
 
 # Repetir el backtest
-python tools/fetch_binance_history.py user_data/data/kraken
+python tools/fetch_binance_history.py user_data/data/kraken 4h
 freqtrade backtesting -c user_data/config.json --userdir user_data -s TrendBreakout \
   --timerange 20240401-20261201 --fee 0.004
 ```
